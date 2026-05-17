@@ -4,6 +4,8 @@ import { PageHeader } from "@/components/ui/heading";
 import { Card } from "@/components/ui/card";
 import { ProductShowcase } from "@/components/blocks/product-showcase";
 import { ButtonLink } from "@/components/ui/button";
+import { SoftwareAppJsonLd } from "@/components/seo/software-app-jsonld";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-jsonld";
 import { SERVICE } from "@/lib/constants";
 import { COPY } from "@/lib/copy";
 
@@ -51,6 +53,13 @@ const SUB_CARDS = [
 export default function ProductsPage() {
   return (
     <>
+      <SoftwareAppJsonLd />
+      <BreadcrumbJsonLd
+        items={[
+          { label: "홈", href: "/" },
+          { label: "제품", href: "/products" },
+        ]}
+      />
       <PageHeader
         eyebrow="Products"
         title="제품"
