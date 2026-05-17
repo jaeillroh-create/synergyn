@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { FloatingCTA } from "@/components/blocks/floating-cta";
+import { OrganizationJsonLd } from "@/components/seo/organization-jsonld";
 import { pretendard } from "./fonts";
 import { COMPANY } from "@/lib/constants";
 import { COPY } from "@/lib/copy";
@@ -44,11 +48,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko" className={pretendard.variable}>
-      <body>
+      <body className="flex min-h-screen flex-col">
         <a href="#main-content" className="skip-link">
           본문으로 건너뛰기
         </a>
-        <main id="main-content">{children}</main>
+        <SiteHeader />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+        <FloatingCTA />
+        <OrganizationJsonLd />
         <Analytics />
       </body>
     </html>
