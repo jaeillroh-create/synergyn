@@ -1,0 +1,298 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-white text-stone-900;
+    font-family: var(--font-pretendard), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-feature-settings: "ss06", "ss07";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  a {
+    @apply underline-offset-4;
+  }
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px white,
+      0 0 0 4px rgba(46, 79, 191, 0.5);
+    border-radius: inherit;
+    transition: box-shadow 150ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  ::selection {
+    @apply bg-synergy-100 text-synergy-900;
+  }
+}
+
+@layer components {
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /*  텍스트 스타일 프리셋             */
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+  .text-display {
+    @apply text-5xl text-stone-900 md:text-6xl;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    word-break: keep-all;
+  }
+
+  .text-page-title {
+    @apply text-4xl text-stone-900 md:text-5xl;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    word-break: keep-all;
+  }
+
+  .text-section-title {
+    @apply text-2xl text-stone-900 md:text-3xl;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    word-break: keep-all;
+  }
+
+  .text-card-title {
+    @apply text-lg text-stone-900 md:text-xl;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+
+  .text-body {
+    @apply text-base text-stone-700;
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: -0.01em;
+  }
+
+  .text-body-lg {
+    @apply text-lg text-stone-700;
+    font-weight: 400;
+    line-height: 1.65;
+    letter-spacing: -0.015em;
+  }
+
+  .text-caption {
+    @apply text-sm text-stone-500;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .text-overline {
+    @apply text-xs text-stone-500;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .text-legal {
+    @apply text-2xs text-stone-500;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .text-quote {
+    @apply text-2xl text-stone-800 md:text-3xl;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /*  Mixed-weight 헤딩 (시그니처)    */
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+  .headline-mixed {
+    @apply text-5xl text-stone-900 md:text-6xl;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    word-break: keep-all;
+  }
+
+  .headline-mixed .accent {
+    font-weight: 900;
+  }
+
+  .headline-mixed .accent-color {
+    font-weight: 900;
+    color: theme("colors.synergy.600");
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /*  브랜드 시그니처 ('앤'/'N')      */
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+  .brand-name {
+    font-weight: 600;
+    color: theme("colors.stone.900");
+    letter-spacing: -0.015em;
+  }
+
+  .brand-name .brand-accent {
+    font-weight: 900;
+    color: theme("colors.synergy.600");
+  }
+
+  .brand-name-en {
+    font-weight: 600;
+    color: theme("colors.stone.900");
+    letter-spacing: -0.025em;
+  }
+
+  .brand-name-en .brand-accent {
+    font-weight: 900;
+    color: theme("colors.synergy.600");
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /*  컨테이너 & 섹션                  */
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+  .container-default {
+    @apply mx-auto max-w-container-default px-4 md:px-6 lg:px-8;
+  }
+
+  .container-narrow {
+    @apply mx-auto max-w-container-narrow px-4 md:px-6;
+  }
+
+  .container-wide {
+    @apply mx-auto max-w-container-wide px-4 md:px-6 lg:px-8;
+  }
+
+  .section-default {
+    @apply py-16 md:py-24;
+  }
+
+  .section-large {
+    @apply py-20 md:py-28;
+  }
+
+  .section-hero {
+    @apply py-24 md:py-32 lg:py-40;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /*  마이크로 인터랙션                */
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+  .link-styled {
+    @apply relative inline-block text-synergy-600;
+  }
+
+  .link-styled::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-current;
+    transition: transform 200ms ease-out;
+  }
+
+  .link-styled:hover::after {
+    @apply scale-x-100;
+  }
+
+  .cta-arrow {
+    @apply inline-block transition-transform duration-200 ease-out;
+  }
+
+  .cta:hover .cta-arrow,
+  .cta:focus .cta-arrow {
+    @apply translate-x-1;
+  }
+
+  .card-interactive {
+    @apply border border-stone-200 transition-all duration-200 ease-out;
+  }
+
+  .card-interactive:hover {
+    @apply -translate-y-px border-stone-300 shadow-sm;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /*  Floating CTA (한국 시장)        */
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+  .floating-cta-mobile {
+    @apply fixed bottom-0 left-0 right-0 z-floating-cta flex gap-2 border-t border-stone-200 bg-white px-4 py-3 md:hidden;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .floating-cta-desktop {
+    @apply fixed bottom-8 right-8 z-floating-cta hidden md:block;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /*  Skip Link (접근성)               */
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+  .skip-link {
+    @apply sr-only;
+  }
+
+  .skip-link:focus {
+    @apply not-sr-only fixed left-4 top-4 z-tooltip rounded-md bg-white px-4 py-2 shadow-lg ring-2 ring-synergy-500;
+  }
+}
+
+@layer utilities {
+  .keep-all {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .hanging-punc {
+    hanging-punctuation: first;
+  }
+}
