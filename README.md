@@ -61,11 +61,12 @@ synergyn/
 
 ## TODO (자산)
 
-- [ ] `public/logo.svg` — 텍스트 기반 시너지[앤] 로고
-- [ ] `public/og.png` — 1200×630 OG 이미지
-- [ ] `public/icon.svg` — favicon SVG
-- [ ] `public/favicon.ico` — 레거시 favicon
-- [ ] `public/jiwonmatch-preview.png` — 지원매치 스크린샷 (현재 SVG placeholder)
+- [x] `public/logo.svg` — 텍스트 placeholder (디자인 확정 시 교체)
+- [x] `public/og.svg` — 1200×630 placeholder (Twitter용 .png 변환 권장)
+- [x] `public/icon.svg` — placeholder favicon
+- [ ] `public/favicon.ico` — 레거시 favicon (선택)
+- [x] `public/jiwonmatch-preview.svg` — UI 목업 placeholder
+- [ ] 실제 디자인 자산은 v4 §19-2에 따라 PR 코멘트로 확정
 
 ## 회사 정보
 

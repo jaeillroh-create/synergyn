@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     siteName: "SynergyN",
     locale: "ko_KR",
     url: COMPANY.url,
-    images: ["/og.png"],
+    images: ["/og.svg"],
   },
   twitter: {
     card: "summary_large_image",
@@ -31,7 +31,6 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "/icon.svg",
-    shortcut: "/favicon.ico",
   },
 };
 

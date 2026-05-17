@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/heading";
+import { BrandName } from "@/components/ui/brand-name";
 import { COMPANY } from "@/lib/constants";
 import { COPY } from "@/lib/copy";
 
@@ -14,8 +15,9 @@ const SECTIONS: Array<{ title: string; body: React.ReactNode }> = [
     body: (
       <>
         <p>
-          시너지앤(이하 &ldquo;회사&rdquo;)은 코퍼레이트 웹사이트(synergyn.kr)
-          이용 과정에서 다음의 개인정보를 수집할 수 있습니다.
+          <BrandName />(이하 &ldquo;회사&rdquo;)은 코퍼레이트
+          웹사이트(synergyn.kr) 이용 과정에서 다음의 개인정보를 수집할 수
+          있습니다.
         </p>
         <ul>
           <li>문의 메일 송수신 시: 이메일 주소, 회사명, 문의 내용</li>
